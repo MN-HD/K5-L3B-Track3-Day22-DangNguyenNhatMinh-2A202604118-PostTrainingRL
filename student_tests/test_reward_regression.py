@@ -29,7 +29,13 @@ CASES = [
     ("Đáp số: 012", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Dấu trừ Unicode U+2212 bị bỏ qua khi verifier yếu tìm số cuối, khiến âm 37 được chấm đúng cho đáp án dương 37.",
+    "text": "Đáp số: −37",
+    "answer": "37",
+    "truncated": False,
+}
+CASES.append((NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"]))
 
 
 def test_reward_regression_cases():
